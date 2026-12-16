@@ -8,19 +8,16 @@ const TOTAL = expSlides.length + 1; // intro slide + content slides
 const SLIDE_MS = 6000;
 
 export default function Experience() {
-  const [ref, inView] = useInView<HTMLElement>({ once: false, threshold: 0.5 });
+  const [ref, inView] = useInView<HTMLElement>({ once: false, threshold: 0.15 });
   const [index, setIndex] = useState(0);
-  const [hover, setHover] = useState(false);
   const touchX = useRef<number | null>(null);
-  const reduced = useRef(
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
 
   const go = useCallback((i: number) => setIndex(((i % TOTAL) + TOTAL) % TOTAL), []);
   const prev = () => go(index - 1);
   const next = () => go(index + 1);
 
-  const running = inView && !hover && !reduced.current;
+  // Autoplay runs whenever the section is on screen (not paused by hover or the OS reduced-motion setting).
+  const running = inView;
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); if (index < TOTAL - 1) next(); }
@@ -37,8 +34,6 @@ export default function Experience() {
       aria-label="What you will experience"
       tabIndex={0}
       onKeyDown={onKey}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (touchX.current == null) return;

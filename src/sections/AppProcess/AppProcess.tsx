@@ -16,6 +16,20 @@ const steps: Step[] = [
   { n: '04', title: 'Confirmation', text: 'Receive a confirmation email.', icon: confirmIcon, iconTop: 10 },
 ];
 
+// "here" in the interest-form copy is shown as a link (not wired up yet)
+const withLink = (t: string) => {
+  const m = t.match(/^(.*)\b(here)(\.?)$/);
+  return m ? (
+    <>
+      {m[1]}
+      <span className="proc__link">{m[2]}</span>
+      {m[3]}
+    </>
+  ) : (
+    t
+  );
+};
+
 export default function AppProcess() {
   const [active, setActive] = useState(0);
   return (
@@ -37,11 +51,11 @@ export default function AppProcess() {
                     <span className="proc__p">
                       {s.textM ? (
                         <>
-                          <span className="proc__d">{s.text}</span>
-                          <span className="proc__m">{s.textM}</span>
+                          <span className="proc__d">{withLink(s.text)}</span>
+                          <span className="proc__m">{withLink(s.textM)}</span>
                         </>
                       ) : (
-                        s.text
+                        withLink(s.text)
                       )}
                     </span>
                   </span>

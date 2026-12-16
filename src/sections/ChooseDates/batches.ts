@@ -7,6 +7,15 @@ export const locations = [
   'Sadhguru Sannidhi Bengaluru',
 ] as const;
 
+/** "My selections" shows the location the way Figma writes it (centre name in caps, place in normal case). */
+export const locationsDisplay = [
+  'ISHA YOGA CENTRE Coimbatore',
+  'Salem',
+  'Gobichettipalayam',
+  'Delhi',
+  'SADHGURU SANNIDHI Bengaluru',
+] as const;
+
 export const genders = ['Women', 'Men'] as const;
 
 export type Batch = { dates: string; tag?: 'fast' | 'full' };

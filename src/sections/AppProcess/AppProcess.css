@@ -75,3 +75,6 @@
 @media (prefers-reduced-motion: reduce) {
   .proc__card, .proc__ico { transition-duration: 1ms; }
 }
+
+/* "here" reads as a link; the destination is added later */
+.proc__link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
