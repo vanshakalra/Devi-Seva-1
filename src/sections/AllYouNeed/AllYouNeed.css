@@ -1,0 +1,219 @@
+/* "All you need to know" — values from Figma node 3894:19219 (desktop) and 3894:19015 (mobile). */
+
+@property --k { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+.ayn {
+  --su: max(var(--u), 0.6px); /* design unit with a floor so text stays readable on small laptops/tablets */
+  background: var(--c-cream);
+  overflow-x: clip;
+}
+
+/* ---------- Desktop ---------- */
+.ayn__desk { padding: calc(160 * var(--su)) 0; }
+
+.ayn__heading {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(72 * var(--su));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  color: var(--c-black);
+  width: calc(1170 * var(--su));
+  margin: 0 auto calc(48 * var(--su));
+}
+
+.ayn__cards {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: calc(1170 * var(--su));
+  height: calc(436 * var(--su));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ayn__card {
+  /* distance from the active card sets the scale: 1, .914, .821, .732 (Figma: 396 / 362 / 325 / 290 px wide) */
+  --k: 1;
+  --il: #da5656;  /* icon line  */
+  --it: #f5e3e3;  /* icon tint  */
+  --ik: #fff;     /* icon knock-out = card colour */
+  flex: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--k) * var(--su));
+  width: calc(396 * var(--k) * var(--su));
+  height: calc(436 * var(--k) * var(--su));
+  padding: calc(24 * var(--k) * var(--su)) calc(32 * var(--k) * var(--su));
+  border-radius: calc(8 * var(--k) * var(--su));
+  background: #fff;
+  color: rgba(29, 26, 22, 0.6);
+  box-shadow: 0 0 calc(36 * var(--k) * var(--su)) rgba(0, 0, 0, 0.25);
+  cursor: default;
+  outline: none;
+  transition: --k 0.7s ease-in-out, background-color 0.7s ease-in-out, color 0.7s ease-in-out;
+}
+.ayn__card + .ayn__card { margin-left: calc(-67.67 * var(--su)); }
+.ayn__card[data-d='0'] { --k: 1; z-index: 4; }
+.ayn__card[data-d='1'] { --k: 0.9141; z-index: 3; }
+.ayn__card[data-d='2'] { --k: 0.8211; z-index: 2; }
+.ayn__card[data-d='3'] { --k: 0.7316; z-index: 1; }
+
+.ayn__card.is-active {
+  --il: #f2dcdc;
+  --it: #c52f2f;
+  --ik: #b12525;
+  background: #b12525;
+  color: #fff;
+}
+.ayn__card:focus-visible { outline: 2px solid var(--c-maroon); outline-offset: 4px; }
+
+.ayn__icon {
+  flex: none;
+  width: 100%;
+  height: calc(var(--bh) * var(--k) * var(--su));
+  display: flex;
+  justify-content: center;
+}
+.ayn__icon svg { width: calc(var(--bw) * var(--k) * var(--su)); height: 100%; }
+
+.ayn .il { fill: var(--il); transition: fill 0.7s ease-in-out; }
+.ayn .it { fill: var(--it); transition: fill 0.7s ease-in-out; }
+.ayn .il-stroke { stroke: var(--il); transition: stroke 0.7s ease-in-out; }
+.ayn .ik-stroke { stroke: var(--ik); transition: stroke 0.7s ease-in-out; }
+
+.ayn__ctitle,
+.ayn__ctext {
+  width: 100%;
+  margin: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+.ayn__ctitle {
+  font-weight: 500;
+  font-size: calc(28 * var(--k) * var(--su));
+  font-feature-settings: 'case' 1;
+}
+.ayn__ctext {
+  font-weight: 400;
+  font-size: calc(20 * var(--k) * var(--su));
+}
+
+/* entrance */
+.ayn:not(.is-in) .ayn__desk .ayn__heading,
+.ayn:not(.is-in) .ayn__card { opacity: 0; }
+.ayn.is-in .ayn__desk .ayn__heading { animation: ayn-up 0.9s var(--ease-out) backwards; }
+.ayn.is-in .ayn__card { animation: ayn-up 0.9s var(--ease-out) backwards; animation-delay: calc(250ms + var(--i) * 140ms); }
+@keyframes ayn-up { from { opacity: 0; transform: translateY(28px); } }
+
+/* ---------- Mobile ---------- */
+.aynm { display: none; }
+
+@media (max-width: 899px) {
+  .ayn__desk { display: none; }
+  .aynm { display: block; }
+  .aynm__spacer { height: 720px; }
+  .aynm__stage {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--stage-h, 812px)));
+  }
+  .aynm__heading {
+    width: 100%;
+    height: 176px;
+    margin: 0;
+    padding: 48px 15.5px 0;
+    font-size: 56px;
+  }
+  .aynm__photo { position: relative; height: 564px; overflow: hidden; background: var(--c-maroon); }
+  .aynm__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+  /* Figma "Info contianer": 360 x 564, gradient #65000f (84%) -> #1e0004 (84%) */
+  .aynm__tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #65000fd4 14.716%, #1e0004d4 100%);
+  }
+  .aynm__items {
+    position: relative;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .aynm__item {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding-left: 24px;
+    overflow-x: clip;
+    color: #fff;
+    opacity: var(--t);
+    transform: translateY(calc((1 - var(--t)) * 18px));
+  }
+  .aynm__text {
+    flex: none;
+    width: 250px;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-bottom: 1px solid #ffffff45;
+  }
+  .aynm__item:last-child .aynm__text { border-bottom: 0; }
+  .aynm__text h3 { margin: 0; height: 24px; font-weight: 500; font-size: 18px; line-height: 1.4; letter-spacing: 0; }
+  .aynm__text p { margin: 0; font-weight: 400; font-size: 16px; line-height: 1.4; letter-spacing: 0.02em; }
+  /* Figma fixes the description box at 44px (two lines); the Women's card is the only one that grows to three */
+  .aynm__text p { height: 44px; }
+  .aynm__item:nth-child(3) .aynm__text p { height: auto; }
+  .aynm__text--wide p { width: 265px; flex: none; }
+  .aynm__icon {
+    flex: none;
+    width: 86px;
+    height: 106px;
+    overflow: hidden;
+    transform: translateX(calc((1 - var(--t)) * 60px));
+  }
+  /* Figma flips the whole icon horizontally (rotate 180 + flip Y) */
+  .aynm__ico { position: relative; width: 86px; height: 106px; transform: scaleX(-1); }
+  .aynm__ico > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  /* Women's icon is two layers, each flipped again inside the clipped box */
+  /* Eligibility: Figma places a 64.9 x 69 export at (-5.91, 18.02) and mirrors it back inside the mirrored box */
+  .aynm__e { position: absolute; left: -5.91px; top: 18.02px; width: 64.906px; height: 69.022px; transform: scaleX(-1); }
+  .aynm__e img { position: absolute; left: -3.12%; top: 0; width: 103.12%; height: 100%; max-width: none; }
+  .aynm__ico--2 > img { transform: scaleX(-1); }
+  .aynm__ico--2 .aynm__w1 { inset: auto; left: 27.66px; top: 16.88px; width: 43.68px; height: 51.37px; }
+  .aynm__ico--2 .aynm__w2 { inset: auto; left: -18px; top: 10px; width: 96px; height: 86px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ayn__card, .ayn__card * { transition-duration: 0.01s !important; }
+  .ayn.is-in .ayn__card, .ayn.is-in .ayn__desk .ayn__heading { animation: none; }
+  @media (max-width: 899px) {
+    .aynm__spacer { display: none; }
+    .aynm__stage { position: static; }
+    .aynm__photo { height: 564px; }
+    .aynm__tint { opacity: 1 !important; }
+    .aynm__item { opacity: 1 !important; transform: none !important; }
+    .aynm__icon { transform: none !important; }
+  }
+}
+
+/* Eligibility icon: Figma colours on the red (active) card; the same palette as the other icons on white cards */
+.ayn .el-face { fill: #f5e3e3; }
+.ayn .el-ring { stroke: #da5656; }
+.ayn .el-check { fill: #da5656; }
+.ayn .el-shadow { fill: none; }
+.ayn .is-active .el-face { fill: #c52f2f; }
+.ayn .is-active .el-ring { stroke: #f2dcdc; }
+.ayn .is-active .el-check { fill: #f2dcdc; }
+.ayn .is-active .el-shadow { fill: #e28f79; }
+.ayn .el-face, .ayn .el-check, .ayn .el-shadow { transition: fill 0.7s ease-in-out; } .ayn .el-ring { transition: stroke 0.7s ease-in-out; }
+.ayn .el-blob { fill: #da5656; fill-opacity: 1; transition: fill 0.7s ease-in-out, fill-opacity 0.7s ease-in-out; }
+.ayn .is-active .el-blob { fill: #fff; fill-opacity: 0.84; }

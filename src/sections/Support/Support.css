@@ -1,0 +1,23 @@
+/* Section 14 — Need support? Figma 3878:11419 (desktop), 3900:22221 (mobile).
+   Colours: cream #fbf1e4 + fine noise; card = linear-gradient(90deg, #65000f at 12% / 12% opacity, to transparent); text black. */
+.support { position: relative; background: var(--c-cream); color: #000; padding: calc(120 * var(--u)) calc(375 * var(--u)); overflow: hidden; }
+.support__noise { position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: multiply; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.support__in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: calc(32 * var(--u)); }
+.support__title { margin: 0; width: calc(397 * var(--u)); font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; }
+.support__card { width: calc(741 * var(--u)); box-sizing: border-box; padding: calc(32 * var(--u)); border-radius: calc(16 * var(--u)); background: linear-gradient(to right, #65000f1f 12.223%, #ffffff00 100.09%); display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.support__mail { display: flex; align-items: center; gap: calc(16 * var(--u)); font-weight: 500; font-size: calc(32 * var(--u)); text-transform: capitalize; }
+.support__mail img { width: calc(44 * var(--u)); height: calc(44 * var(--u)); }
+.support__link { align-self: flex-start; color: #000; font-size: calc(24 * var(--u)); line-height: 1.6; letter-spacing: 0.02em; text-decoration: underline; font-feature-settings: 'lnum' 1, 'pnum' 1; transition: color 0.2s; }
+.support__link:hover { color: #bc4034; }
+.support .m { display: none; }
+@media (max-width: 899px) {
+  .support { padding: 60px 16px; }
+  .support__in { flex-direction: column; align-items: stretch; gap: 32px; }
+  .support__title { width: auto; font-size: 56px; letter-spacing: -0.02em; }
+  .support__card { width: auto; padding: 24px; gap: 8px; }
+  .support .d { display: none; } .support img.m { display: block; }
+  .support__mail { font-size: 24px; gap: 12px; }
+  .support__mail img { width: 32px; height: 32px; }
+  .support__link { font-size: 18px; line-height: 1.5; }
+}

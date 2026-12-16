@@ -1,0 +1,19 @@
+.cnav { display: flex; align-items: center; gap: 16px; }
+.cnav__bar { position: relative; flex: 1; height: 2px; border-radius: 2px; background: rgba(29, 26, 22, 0.1); }
+.cnav__bar i { position: absolute; top: 0; height: 100%; border-radius: 2px; background: #a64033; transition: left 0.3s linear, width 0.3s; }
+.cnav__btns { display: flex; gap: 16px; }
+.cnav__btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; width: calc(48 * var(--su)); height: calc(48 * var(--su)); padding: calc(12 * var(--su)); border-radius: 72px; background: #fff; color: #a64033; box-shadow: 0 1px 1px #00000008, 0 4px 2px #00000008, 0 9px 2.5px #00000005, 0 16px 3px #00000003; transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s; -webkit-tap-highlight-color: transparent; }
+.cnav__btn svg { width: 100%; height: 100%; display: block; }
+.cnav__btn:not(:disabled):hover { box-shadow: 0 2px 2px #0000000d, 0 8px 8px #0000000d, 0 14px 10px #00000008; transform: translateY(-1px); }
+.cnav__btn:focus-visible { outline: 2px solid var(--c-red-cta); outline-offset: 2px; }
+/* disabled = Figma's greyed left arrow */
+.cnav__btn:disabled { cursor: default; background: rgba(29, 26, 22, 0.2); color: rgba(29, 26, 22, 0.4); box-shadow: none; }
+.cnav--dark .cnav__bar { background: rgba(255, 255, 255, 0.1); }
+.cnav--dark .cnav__bar i { background: #fff; }
+.cnav--dark .cnav__btn { color: #cf4520; }
+.cnav--dark .cnav__btn:disabled { background: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.5); }
+@media (max-width: 899px) {
+  .cnav__btn { width: 40px; height: 40px; padding: 10px; color: #cf4520; }
+  .cnav__bar i { background: #cf4520; }
+  .cnav--dark .cnav__bar i { background: #fff; }
+}

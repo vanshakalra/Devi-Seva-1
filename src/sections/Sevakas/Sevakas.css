@@ -1,0 +1,54 @@
+/* Section 7 — what devi sevakas do. Figma 3882:12599 (desktop), 3896:20313 (mobile).
+   Desktop behaviour follows the "retreat experience, unpacked" section on the IE retreat page: pinned stage, scroll moves the cards sideways. */
+.svk { position: relative; background: #65000f; color: #fff; overflow-x: clip; }
+.svk__tex { position: absolute; inset: 0; background: url('../../assets/sevakas/tex.jpg') center / cover; opacity: 0.08; pointer-events: none; }
+
+.svk__track { position: relative; }
+.svk__stage { /* --sk = design unit, shrunk on short windows so the cards (bottom edge at 881) and their text always fit */ --sk: min(var(--su), calc(100svh / 920)); position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.svk__wrap { position: relative; width: calc(1176 * var(--sk)); max-width: 100%; margin: 0 auto; height: 100%; }
+
+.svk__head { padding-top: calc(160 * var(--sk)); display: flex; flex-direction: column; gap: calc(8 * var(--sk)); opacity: 0; transform: translateY(-24px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
+.svk.is-in .svk__head { opacity: 1; transform: none; }
+.svk__eyebrow { margin: 0; font-size: calc(32 * var(--sk)); line-height: 1; letter-spacing: 0.16em; font-variant-caps: all-small-caps; }
+.svk__title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--sk)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; }
+
+.svk__row { position: absolute; left: 0; top: calc(350 * var(--sk)); display: flex; gap: calc(40 * var(--sk)); will-change: transform; }
+.svk__card { position: relative; flex: none; width: calc(582 * var(--sk)); height: calc(531 * var(--sk)); opacity: 0; transform: translateX(240px); transition: opacity 900ms var(--ease-out), transform 1100ms var(--ease-out); transition-delay: calc(var(--i) * 110ms + 150ms); }
+.svk.is-in .svk__card { opacity: 1; transform: none; }
+.svk__img { position: absolute; left: 0; top: 0; width: 100%; height: calc(434 * var(--sk)); overflow: hidden; }
+.svk__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.svk__img img.is-crop { inset: auto; max-width: none; object-fit: fill; }
+.svk__img span, .svk__m-img span { position: absolute; inset: 0; background: linear-gradient(to bottom, #65000f00 79%, #690110 94.5%); }
+.svk__txt { position: absolute; left: calc(66 * var(--sk)); top: calc(364 * var(--sk)); width: calc(450 * var(--sk)); display: flex; flex-direction: column; align-items: center; gap: calc(16 * var(--sk)); text-align: center; }
+.svk__txt h3 { margin: 0; width: 100%; height: calc(85 * var(--sk)); display: flex; align-items: flex-end; justify-content: center; font-weight: 500; font-size: calc(36 * var(--sk)); line-height: calc(40 * var(--sk)); letter-spacing: -0.02em; font-feature-settings: 'cpsp' 1; }
+.svk__txt p { margin: 0; width: 100%; font-size: calc(18 * var(--sk)); line-height: calc(24 * var(--sk)); letter-spacing: 0.02em; font-feature-settings: 'lnum' 1, 'pnum' 1; }
+.svk__txt p span { display: block; }
+
+.svk__m { display: none; }
+
+/* ---------- Mobile: single tappable card ---------- */
+@media (max-width: 899px) {
+  .svk__stage { position: static; height: auto; min-height: 0; overflow: visible; }
+  .svk__wrap { width: 100%; padding: 0 16px 48px; box-sizing: border-box; height: auto; display: flex; flex-direction: column; gap: 40px; align-items: center; }
+  .svk__head { padding-top: 48px; gap: 8px; align-self: stretch; }
+  .svk__eyebrow { font-size: 20px; line-height: 24px; }
+  .svk__title { font-size: 54px; line-height: 56px; letter-spacing: -0.02em; }
+  .svk__row { display: none; }
+  .svk__m { all: unset; box-sizing: border-box; cursor: pointer; display: block; position: relative; width: 360px; max-width: 100%; height: 614px; opacity: 0; transition: opacity 900ms var(--ease-out) 200ms; -webkit-tap-highlight-color: transparent; }
+  .svk.is-in .svk__m { opacity: 1; }
+  .svk__m:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .svk__m-img { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 296px; height: 496px; border-radius: 4px; overflow: hidden; }
+  .svk__m-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms ease-out; display: block; }
+  .svk__m-img img.is-crop { inset: auto; max-width: none; object-fit: fill; }
+  .svk__m-img img.is-on { opacity: 1; }
+  .svk__m-img span { border-radius: 4px; background: linear-gradient(to bottom, #69011000 70%, #690110 92.2%); }
+  .svk__m-h, .svk__m-p { position: absolute; left: 50%; transform: translateX(-50%); width: 296px; overflow: hidden; text-align: center; display: block; }
+  .svk__m-h { top: 448px; height: 72px; font-weight: 500; font-size: 32px; line-height: 36px; letter-spacing: -0.02em; font-feature-settings: 'cpsp' 1; }
+  .svk__m-p { top: 544px; height: 72px; font-size: 16px; line-height: 24px; letter-spacing: 0.02em; font-feature-settings: 'lnum' 1, 'pnum' 1; }
+  .svk__m-roll { display: block; transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .svk__m-roll > span { display: block; height: 72px; overflow: hidden; }
+  .svk__m-h .svk__m-roll > span { width: 220px; margin: 0 auto; text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svk__head, .svk__card, .svk__m, .svk__m-roll, .svk__m-img img { transition-duration: 1ms; transition-delay: 0s; }
+}

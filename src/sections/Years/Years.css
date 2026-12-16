@@ -1,0 +1,33 @@
+/* Section 9 — Devi Seva through the years. Figma 3878:11222 (desktop), 3896:20385 (mobile). Same pattern as Karma Sadhana "through the years". */
+.years { position: relative; background: #65000f; color: #fff; overflow: hidden; display: flex; gap: calc(32 * var(--u)); padding: calc(160 * var(--u)) calc(375 * var(--u)); }
+.years__tex { position: absolute; inset: 0; background: url('../../assets/sevakas/tex.jpg') center / cover; opacity: 0.08; pointer-events: none; }
+.years__head { position: relative; flex: none; width: calc(370 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); opacity: 0; transform: translateY(-20px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
+.years.is-in .years__head { opacity: 1; transform: none; }
+.years__eyebrow { margin: 0; font-size: calc(32 * var(--u)); line-height: 1; letter-spacing: 0.16em; font-variant-caps: all-small-caps; }
+.years__title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; }
+
+.years__grid { position: relative; flex: none; }
+.years__grid--d { width: calc(768 * var(--u)); display: grid; grid-template-columns: repeat(4, calc(168 * var(--u))); gap: calc(32 * var(--u)); }
+.years__grid--m { display: none; }
+.years__tile { all: unset; position: relative; display: block; aspect-ratio: 168 / 222; border-radius: 4px; overflow: hidden; cursor: pointer; background: #4a0009; opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.years.is-in .years__tile { opacity: 1; transform: none; }
+.years__tile:nth-child(2) { transition-delay: 60ms; } .years__tile:nth-child(3) { transition-delay: 120ms; } .years__tile:nth-child(4) { transition-delay: 180ms; }
+.years__tile:nth-child(5) { transition-delay: 240ms; } .years__tile:nth-child(6) { transition-delay: 300ms; } .years__tile:nth-child(7) { transition-delay: 360ms; } .years__tile:nth-child(8) { transition-delay: 420ms; } .years__tile:nth-child(9) { transition-delay: 480ms; }
+.years__tile:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.years__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 0.7s var(--ease-out); user-select: none; }
+.years__tile:hover .years__img { transform: scale(1.07); }
+.years__tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.4)); pointer-events: none; }
+.years__play { position: absolute; left: calc(16 * var(--u)); bottom: calc(16 * var(--u)); z-index: 2; width: calc(43 * var(--u)); height: calc(43 * var(--u)); border-radius: 50%; background: rgba(29, 26, 22, 0.6); display: flex; align-items: center; justify-content: center; transition: transform 0.3s var(--ease-out), background 0.3s; }
+.years__play img { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.years__tile:hover .years__play { transform: scale(1.1); background: rgba(207, 69, 32, 0.9); }
+
+@media (max-width: 899px) {
+  .years { flex-direction: column; gap: 40px; padding: 60px 16px; }
+  .years__head { width: auto; gap: 8px; }
+  .years__eyebrow { font-size: 20px; line-height: 24px; }
+  .years__title { font-size: 54px; line-height: 56px; letter-spacing: -0.02em; }
+  .years__grid--d { display: none; }
+  .years__grid--m { display: grid; width: min(328px, 100%); grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .years__play { left: 8px; bottom: 8px; width: 28px; height: 28px; }
+  .years__play img { width: 12px; height: 12px; }
+}

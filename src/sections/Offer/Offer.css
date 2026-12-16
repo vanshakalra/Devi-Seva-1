@@ -1,0 +1,29 @@
+/* Section 11 — Ready to offer yourself. Figma 3878:11257 (desktop), 3899:20704 (mobile).
+   Colours: photos carry a flat #65000f tint at 20% (hex 33); the bar below is a gradient #800013 (10.6%) to #65000f (72.8%) at 98.6deg (172deg on mobile). */
+.offer { background: #65000f; color: #fff; }
+.offer__photos { display: grid; grid-template-columns: 643fr 640fr 640fr; height: calc(794 * var(--u)); }
+.offer__ph { position: relative; overflow: hidden; background: #3a0008; }
+.offer__ph--m::after { content: ''; position: absolute; inset: 0; background: #65000f33; }
+.offer__ph--d img { position: absolute; left: 0; top: 0; width: 100%; height: calc(1080 * var(--u)); max-width: none; object-fit: cover; object-position: top; }
+.offer__ph--m { display: none; }
+
+.offer__bar { background: linear-gradient(98.59deg, #800013 10.637%, #65000f 72.806%); padding: calc(60 * var(--u)) calc(375 * var(--u)); display: flex; justify-content: flex-end; }
+.offer__in { width: calc(1052 * var(--u)); display: flex; align-items: center; }
+.offer__title { margin: 0 calc(-40 * var(--u)) 0 0; flex: 1; font-family: var(--f-serif); font-weight: 400; font-size: calc(56 * var(--u)); line-height: 1.22; letter-spacing: -0.03em; text-transform: lowercase; }
+.offer__side { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: calc(40 * var(--u)); }
+.offer__p { margin: 0; width: calc(543 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1.5; }
+.offer__title, .offer__side { opacity: 0; transform: translateY(20px); transition: opacity 900ms var(--ease-out) 200ms, transform 900ms var(--ease-out) 200ms; }
+.offer__side { transition-delay: 350ms; }
+.offer.is-in .offer__title, .offer.is-in .offer__side { opacity: 1; transform: none; }
+
+@media (max-width: 899px) {
+  .offer__photos { display: flex; flex-direction: column; height: auto; }
+  .offer__ph--d { display: none; }
+  .offer__ph--m { display: block; height: 270px; }
+  .offer__ph--m img { position: absolute; left: 0; top: 0; max-width: none; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .offer__bar { background: linear-gradient(172.04deg, #800013 14.192%, #65000f 97.229%); padding: 50px 24px; justify-content: flex-start; }
+  .offer__in { width: 312px; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .offer__title { margin: 0; flex: none; font-size: 56px; line-height: 1; letter-spacing: -0.02em; width: 100%; }
+  .offer__side { gap: 16px; flex: none; width: 100%; }
+  .offer__p { width: 100%; font-size: 20px; line-height: 1.4; }
+}

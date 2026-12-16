@@ -1,0 +1,56 @@
+/* Section 10 — Life during Devi Seva. Figma 3878:11236 (desktop side menu), 3898:20530 (mobile accordion). Pattern from Karma "life at the center". */
+.life { background: var(--c-cream); color: var(--c-charcoal); padding: calc(120 * var(--u)) calc(375 * var(--u)); display: flex; flex-direction: column; gap: calc(50 * var(--u)); }
+.life__head { display: flex; flex-direction: column; gap: calc(8 * var(--u)); opacity: 0; transform: translateY(-20px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
+.life.is-in .life__head { opacity: 1; transform: none; }
+.life__eyebrow { margin: 0; font-size: calc(32 * var(--u)); line-height: 1; letter-spacing: 0.16em; font-variant-caps: all-small-caps; }
+.life__title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; }
+
+.life__body { display: flex; gap: calc(32 * var(--u)); height: calc(472 * var(--u)); }
+.life__menu { flex: none; width: calc(301 * var(--u)); border-left: 2px solid #0000001a; padding-right: calc(32 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; }
+.life__tab { all: unset; box-sizing: border-box; cursor: pointer; width: calc(269 * var(--u)); height: calc(68 * var(--u)); padding: 0 calc(16 * var(--u)); display: flex; align-items: center; font-size: calc(20 * var(--u)); line-height: 1.2; letter-spacing: 0.08em; font-variant-caps: all-small-caps; color: var(--c-charcoal); border-left: 2px solid transparent; margin-left: -2px; transition: background 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s; -webkit-tap-highlight-color: transparent; }
+/* hover: same red as the selected state, but lighter */
+.life__tab:hover { color: #a64033; background: linear-gradient(90deg, #bc40341f, #ffffff00); }
+.life__tab.is-on { font-weight: 500; color: #a64033; border-left-color: #0000001a; background: linear-gradient(90deg, #bc403442, #ffffff00); }
+.life__tab:focus-visible { outline: 2px solid var(--c-red-cta); outline-offset: -2px; }
+
+.life__right { flex: 1; min-width: 0; padding-top: calc(20 * var(--u)); display: flex; flex-direction: column; gap: calc(20 * var(--u)); overflow: clip; }
+.life__lead { margin: 0; font-weight: 500; font-size: calc(24 * var(--u)); line-height: 1.2; letter-spacing: 0.02em; font-feature-settings: 'case' 1; animation: life-in 0.5s var(--ease-out) both; }
+.life__scroller { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.life__scroller::-webkit-scrollbar { display: none; }
+.life__row { display: flex; gap: calc(24 * var(--u)); width: max-content; }
+.life__card { position: relative; flex: none; width: calc(300 * var(--u)); height: calc(334 * var(--u)); border-radius: calc(16 * var(--u)); overflow: hidden; background: #974705; animation: life-in 0.6s var(--ease-out) both; }
+.life__card img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: none; object-fit: cover; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.life__right > .cnav { margin-top: auto; }
+@keyframes life-in { from { opacity: 0; transform: translateY(14px); } }
+
+.life__acc { display: none; }
+
+@media (max-width: 899px) {
+  .life { padding: 48px 0 24px; gap: 24px; }
+  .life__head { gap: 4px; padding: 0 16px; }
+  .life__eyebrow { font-size: 20px; line-height: 1.2; }
+  .life__title { font-size: 56px; letter-spacing: -0.02em; }
+  .life__body { display: none; }
+  .life__acc { display: flex; flex-direction: column; gap: 8px; }
+  .life__item { background: #fff; padding: 16px 0; transition: padding 0.4s var(--ease-out); }
+  .life__item.is-on { padding-bottom: 24px; }
+  .life__ih { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 6px; padding-right: 16px; min-height: 70px; -webkit-tap-highlight-color: transparent; }
+  .life__ih:focus-visible { outline: 2px solid var(--c-red-cta); outline-offset: -2px; }
+  .life__ico { position: relative; flex: none; width: 58px; height: 70px; opacity: 0.2; overflow: hidden; }
+  .life__ico img { position: absolute; max-width: none; width: auto; height: auto; }
+  .life__ico img[style*='inset'] { width: auto; height: auto; }
+  .life__itx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .life__itx b { font-weight: 500; font-size: 16px; line-height: 1.2; letter-spacing: 0.08em; font-variant-caps: all-small-caps; color: #a64033; }
+  .life__itx em { font-style: normal; font-size: 14px; line-height: 1.2; color: rgba(29, 26, 22, 0.8); font-feature-settings: 'case' 1; }
+  .life__pm { flex: none; position: relative; width: 24px; height: 24px; }
+  .life__pm::before, .life__pm::after { content: ''; position: absolute; left: 5px; right: 5px; top: 11px; height: 2px; background: #a64033; border-radius: 1px; transition: transform 0.3s var(--ease-out); }
+  .life__pm::after { transform: rotate(90deg); }
+  .life__item.is-on .life__pm::after { transform: rotate(0deg); }
+  .life__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease-out); }
+  .life__item.is-on .life__panel { grid-template-rows: 1fr; }
+  .life__pin { overflow: hidden; min-height: 0; }
+  .life__mrow { display: flex; gap: 8px; padding: 16px 16px 16px; scroll-padding-left: 16px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .life__mrow::-webkit-scrollbar { display: none; }
+  .life__card { width: 202px; height: 240px; border-radius: 8px; scroll-snap-align: start; animation: none; }
+  .life__card img { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
+}

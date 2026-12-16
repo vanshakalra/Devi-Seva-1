@@ -1,0 +1,28 @@
+/* Section 5 — choose your seva dates. Figma 3878:11529 (desktop), 3894:19450 (mobile). */
+.dates { display: flex; height: calc(1080 * var(--u)); background: #2a1f1c; color: #fff; }
+.dates__media { position: relative; flex: 0 0 50%; overflow: hidden; }
+.dates__bg { display: none; }
+.dates__photo { position: absolute; inset: 0; }
+.dates__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+.dates__photo span { position: absolute; inset: 0; background: rgba(101, 0, 15, 0.28); }
+
+.dates__panel { flex: 1; min-width: 0; display: flex; align-items: center; padding: calc(30 * var(--u)) calc(105 * var(--u)); }
+.dates__inner { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: calc(48 * var(--u)); }
+.dates__text { display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.dates__eyebrow { margin: 0 0 calc(-6 * var(--u)); font-size: calc(32 * var(--u)); line-height: 1; letter-spacing: 0.16em; font-variant-caps: all-small-caps; }
+.dates__title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; }
+.dates__desc { margin: 0; font-size: calc(24 * var(--u)); line-height: 1.4; letter-spacing: 0.02em; }
+
+
+@media (max-width: 899px) {
+  .dates { flex-direction: column; height: auto; }
+  .dates__media { flex: none; height: 354px; background: var(--c-maroon); }
+  .dates__bg { display: block; position: absolute; width: 632px; height: 474px; left: -106px; top: 0; object-fit: cover; }
+  .dates__photo { inset: auto; width: 446px; height: 502px; left: 50%; top: calc(50% + 70px); transform: translate(-50%, -50%); }
+  .dates__panel { padding: 32px 24px; align-items: flex-start; }
+  .dates__inner { gap: 32px; }
+  .dates__text { gap: 16px; }
+  .dates__eyebrow { font-size: 20px; margin: 0 0 -12px; }
+  .dates__title { font-size: 56px; }
+  .dates__desc { font-size: 20px; letter-spacing: 0; }
+}

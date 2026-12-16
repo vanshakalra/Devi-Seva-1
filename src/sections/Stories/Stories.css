@@ -1,0 +1,57 @@
+/* Section 8 — stories from the sevakas. Figma 3878:11215 (desktop), 3896:20334 (mobile).
+   Desktop interaction mirrors the Karma Sadhana "experiences" carousel: three staircase groups, side groups are 60% scaled copies. */
+.stories { position: relative; background: var(--c-cream); color: var(--c-charcoal); overflow: hidden; padding: calc(160 * var(--u)) 0 calc(80 * var(--u)); }
+
+.stories__head { padding: 0 calc(375 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--su)); opacity: 0; transform: translateY(-20px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
+.stories.is-in .stories__head { opacity: 1; transform: none; }
+.stories__eyebrow { margin: 0; font-size: calc(32 * var(--su)); line-height: 1; letter-spacing: 0.16em; font-variant-caps: all-small-caps; }
+.stories__title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--su)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; min-height: calc(80 * var(--su)); }
+
+.stories__stage { position: relative; height: calc(685 * var(--u)); margin-top: calc(32 * var(--su)); touch-action: pan-y; }
+.stories__card { position: absolute; left: 0; top: 0; width: 370px; height: 600px; border-radius: 4px; overflow: hidden; background: #000; transform-origin: 0 0; color: #fff; cursor: pointer; will-change: transform; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s; outline-offset: 4px; }
+.stories__card:focus-visible { outline: 2px solid var(--c-red-cta); }
+.stories__bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; user-select: none; }
+.stories__card::after, .stories__mc::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 24%, #000 100%); pointer-events: none; }
+.stories__play { position: absolute; left: 145px; top: 259.8px; width: 79.28px; height: 79.22px; z-index: 2; transition: transform 0.3s var(--ease-out); user-select: none; }
+.stories__card.is-on:hover .stories__play { transform: scale(1.1); }
+.stories__tx { position: absolute; left: 23px; bottom: 16.5px; width: 322px; z-index: 2; display: flex; flex-direction: column; gap: 24px; }
+.stories__who { display: flex; flex-direction: column; gap: 8px; }
+.stories__who h3 { margin: 0; font-weight: 500; font-size: 32px; line-height: 26px; text-transform: capitalize; color: #fff; }
+.stories__role { margin: 0; font-weight: 600; font-size: 16px; line-height: 1; letter-spacing: 0.16em; font-variant-caps: all-small-caps; color: #f6ce80; }
+.stories__p { margin: 0; font-size: 18px; line-height: 1.4; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.7); }
+
+.stories__nav { display: flex; align-items: center; gap: 16px; }
+.stories__nav--d { padding: calc(32 * var(--su)) calc(375 * var(--u)) 0; }
+.stories__bar { position: relative; flex: 1; height: 2px; border-radius: 2px; background: rgba(29, 26, 22, 0.1); }
+.stories__bar i { position: absolute; top: 0; height: 100%; border-radius: 2px; background: #a64033; transition: left 0.5s var(--ease-out), width 0.5s var(--ease-out); }
+.stories__arrows { display: flex; gap: 16px; }
+.stories__btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; width: calc(48 * var(--su)); height: calc(48 * var(--su)); padding: calc(12 * var(--su)); border-radius: 72px; background: #fff; color: #a64033; box-shadow: 0 1px 1px #00000008, 0 4px 2px #00000008, 0 9px 2.5px #00000005, 0 16px 3px #00000003; transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s; -webkit-tap-highlight-color: transparent; }
+.stories__btn svg { width: 100%; height: 100%; display: block; }
+.stories__btn:hover { box-shadow: 0 2px 2px #0000000d, 0 8px 8px #0000000d, 0 14px 10px #00000008; transform: translateY(-1px); }
+.stories__btn:focus-visible { outline: 2px solid var(--c-red-cta); outline-offset: 2px; }
+.stories__btn.is-muted { background: rgba(29, 26, 22, 0.2); color: rgba(29, 26, 22, 0.4); box-shadow: none; }
+.stories__btn:disabled { opacity: 0.4; cursor: default; transform: none; box-shadow: none; }
+
+.stories__m, .stories__nav--m { display: none; }
+
+/* ---------- Mobile (Figma 3896:20334): swipeable staircase ---------- */
+@media (max-width: 899px) {
+  .stories { padding: 50px 0; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .stories__head { padding: 0; width: 328px; gap: 4px; }
+  .stories__eyebrow { font-size: 20px; letter-spacing: 0.16em; }
+  .stories__title { font-size: 56px; letter-spacing: -0.02em; min-height: 0; }
+  .stories__stage, .stories__nav--d { display: none; }
+  .stories__m { display: block; position: relative; width: 360px; height: 540px; touch-action: pan-y; }
+  .stories__nav--m { display: flex; width: 328px; margin-top: -16px; }
+  .stories__mc { position: absolute; left: 0; top: 0; width: 284px; height: 460px; border-radius: 4px; overflow: hidden; background: #000; color: #fff; cursor: pointer; transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); -webkit-tap-highlight-color: transparent; }
+  .stories__mc-in { position: absolute; inset: 0; z-index: 2; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 40px; }
+  .stories__mplay { flex: none; width: 56px; height: 56px; padding: 16px; box-sizing: border-box; border-radius: 108px; background: #cf4520; display: block; }
+  .stories__mplay svg { width: 24px; height: 24px; display: block; }
+  .stories__mtx { width: 252px; display: flex; flex-direction: column; gap: 24px; }
+  .stories__who { gap: 4px; }
+  .stories__who h3 { font-size: 28px; line-height: 27px; }
+  .stories__role { font-size: 14px; letter-spacing: 0.16em; }
+  .stories__p { font-size: 14px; letter-spacing: 0.02em; }
+  .stories__btn { width: 40px; height: 40px; padding: 10px; color: #cf4520; }
+  .stories__bar i { background: #cf4520; }
+}

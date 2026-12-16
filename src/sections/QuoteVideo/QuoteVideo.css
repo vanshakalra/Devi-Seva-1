@@ -1,0 +1,61 @@
+/* Desktop values are Figma px at 1920 wide, scaled with --u. Mobile values are Figma px at 360 wide. */
+.qv { background: var(--c-cream); height: calc(992 * var(--u)); display: flex; align-items: center; justify-content: flex-start; padding-left: calc(375 * var(--u)); overflow: hidden; }
+
+.qv__quote { margin: 0 max(19px, calc(19 * var(--u))) 0 0; width: calc(479 * var(--u)); min-width: 0; flex: 0 1 auto; border-left: 2px solid var(--c-red-cta); display: flex; flex-direction: column; gap: calc(30 * var(--u)); }
+.qv__quote blockquote { margin: 0; padding-left: calc(16 * var(--u)); }
+.qv__quote p { font-style: italic; font-weight: 400; font-size: calc(28 * var(--u)); line-height: 1.6; letter-spacing: 0.02em; color: var(--c-charcoal); }
+.qv__quote figcaption { padding-left: calc(16 * var(--u)); }
+.qv__mark { display: none; }
+.qv__sig { height: auto; }
+.qv__sig--d { width: calc(133 * var(--u)); }
+.qv__sig--m { display: none; }
+
+.qv__video { width: calc(1047 * var(--u)); height: calc(744 * var(--u)); border-radius: 4px; overflow: hidden; flex: none; margin-left: auto; background: #1d1a16; }
+
+/* Inline video */
+.ivideo { position: relative; width: 100%; height: 100%; }
+.ivideo__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ivideo__media--still { animation: still-drift 14s ease-in-out infinite alternate; }
+.is-paused .ivideo__media--still { animation-play-state: paused; }
+@keyframes still-drift { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+.ivideo__subtitle { position: absolute; left: 50%; bottom: calc(65 * var(--u)); transform: translateX(-50%); background: rgba(29, 26, 22, 0.8); padding: 4px 16px; border-radius: 4px; text-align: center; color: var(--c-white); font-style: italic; font-size: calc(24 * var(--u)); line-height: 1.4; white-space: nowrap; font-feature-settings: 'lnum' 1, 'pnum' 1; }
+
+.ivideo__btn {
+  position: absolute; left: 50%; top: 50%; width: calc(120 * var(--u)); height: calc(120 * var(--u)); transform: translate(-50%, -50%);
+  border: 0; border-radius: 50%; background: rgba(29, 26, 22, 0.4); display: grid; place-items: center; cursor: pointer; padding: 0;
+  transition: background-color 250ms ease, transform 350ms var(--ease-out), opacity 350ms ease;
+}
+.ivideo__btn img { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+.ivideo__btn:hover { background: rgba(29, 26, 22, 0.7); transform: translate(-50%, -50%) scale(1.06); }
+.ivideo__btn:focus-visible { outline: 2px solid var(--c-white); outline-offset: 4px; }
+.is-sound:not(.show-control) .ivideo__btn { opacity: 0; }
+
+/* Scroll-in */
+.qv__quote, .qv__video { opacity: 0; transition: opacity 1000ms ease, transform 1100ms var(--ease-out); }
+.qv__quote { transform: translateX(-32px); }
+.qv__video { transform: translateX(64px); }
+.qv.is-in .qv__quote { opacity: 1; transform: none; }
+.qv.is-in .qv__video { opacity: 1; transform: none; transition-delay: 150ms; }
+
+@media (max-width: 899px) {
+  .qv { height: auto; flex-direction: column; justify-content: flex-start; align-items: center; gap: 32px; padding: 80px 16px; }
+  .qv__quote { width: 100%; max-width: 560px; gap: 24px; margin: 0; }
+  .qv__mark { display: block; width: 75px; height: 40px; }
+  .qv__quote blockquote { padding-left: 16px; }
+  .qv__quote p { font-size: 18px; line-height: 28px; letter-spacing: 0.02em; font-feature-settings: 'lnum' 1, 'pnum' 1; }
+  .qv__quote figcaption { padding-left: 16px; }
+  .qv__sig--d { display: none; }
+  .qv__sig--m { display: block; width: 84px; }
+  .qv__video { width: 100%; max-width: 560px; height: 600px; margin-left: 0; }
+  .ivideo__subtitle { width: calc(100% - 32px); bottom: 72px; padding: 4px 8px; font-size: 18px; line-height: 1.5; white-space: normal; }
+  .ivideo__btn { width: 80px; height: 80px; }
+  .ivideo__btn img { width: 40px; height: 40px; }
+  .qv .ivideo__media { object-position: 34% 50% !important; }
+  .qv__quote { transform: translateY(24px); }
+  .qv__video { transform: translateY(40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qv__quote, .qv__video { opacity: 1; transform: none; transition: none; }
+  .ivideo__media--still { animation: none; }
+}

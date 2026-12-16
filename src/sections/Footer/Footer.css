@@ -1,0 +1,44 @@
+/* Section 15 — Footer. Figma 3878:11430 (desktop 1920x615), 3900:22373 (mobile 360x800).
+   Colours: base #28231e, textured overlay, white text, links #cf4520, social circles white at 10%. */
+.ft { position: relative; background: #28231e; color: #fff; overflow: hidden; font-size: 12px; line-height: 1.4; }
+.ft__bg { position: absolute; inset: 0; background: url('../../assets/footer/bg.png') center / cover; mix-blend-mode: overlay; pointer-events: none; }
+.ft__top { position: absolute; left: 0; right: 0; top: 0; height: 32.2%; background: url('../../assets/footer/top.png') center top / 100% 100% no-repeat; pointer-events: none; }
+.ft .m { display: none; }
+.ft__in { position: relative; width: calc(1170 * var(--u)); margin: 0 auto; padding: calc(53 * var(--u)) 0 calc(82 * var(--u)); display: flex; flex-direction: column; gap: calc(78 * var(--u)); }
+.ft__bar { display: flex; align-items: center; justify-content: space-between; }
+.ft__logo { display: block; width: calc(52.3 * var(--u)); height: calc(50 * var(--u)); }
+.ft__soc { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; width: calc(321.87 * var(--u)); }
+.ft__soc a { display: flex; align-items: center; justify-content: center; width: calc(38 * var(--u)); height: calc(38 * var(--u)); border-radius: 50%; background: #ffffff1a; transition: background 0.25s, transform 0.25s; }
+.ft__soc a:hover { background: #cf4520; transform: translateY(-2px); }
+.ft__soc img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.ft__title { position: absolute; left: 0; top: calc(125 * var(--u)); margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(64 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; }
+.ft__cols { display: flex; justify-content: space-between; margin-top: calc(60 * var(--u)); }
+.ft__col { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: calc(217 * var(--u)); }
+.ft__row { margin: 0; display: flex; align-items: flex-start; gap: 8px; }
+.ft__row img { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.ft a { color: inherit; text-decoration: none; }
+.ft__row a { color: #cf4520; }
+.ft__row a:hover, .ft__legal a:hover { text-decoration: underline; }
+.ft__legal { display: flex; align-items: center; justify-content: space-between; height: 15px; margin-top: calc(-18 * var(--u)); }
+.ft__legal p { margin: 0; }
+.ft__legal nav { display: flex; align-items: center; gap: 11px; }
+.ft__legal nav a { color: #cf4520; }
+.ft__legal i { font-style: normal; font-weight: 500; font-size: 10px; letter-spacing: 0.03em; color: #fff; margin-right: 11px; }
+
+@media (max-width: 899px) {
+  .ft { min-height: 800px; }
+  .ft .d { display: none; } .ft img.m { display: block; } .ft ul.m { display: flex; }
+  .ft__bg { background-image: url('../../assets/footer/bg-m.png'); }
+  .ft__top { display: none; }
+  .ft__in { width: 100%; box-sizing: border-box; padding: 40px 16px 48px; gap: 0; }
+  .ft__bar { justify-content: flex-start; }
+  .ft__logo { width: 52px; height: auto; }
+  .ft__title { position: static; margin-top: 56px; width: 233px; font-size: 48px; letter-spacing: -0.04em; }
+  .ft__soc.m { margin-top: 32px; width: 254px; justify-content: space-between; }
+  .ft__soc a { width: 38px; height: 38px; } .ft__soc img { width: 24px; height: 24px; }
+  .ft__cols { display: block; margin-top: 32px; padding: 40px 0; border-top: 1px solid #ffffff33; border-bottom: 1px solid #ffffff33; }
+  .ft__col { min-height: 0; gap: 32px; letter-spacing: 0.02em; }
+  .ft__col:nth-child(n + 2) { display: none; }
+  .ft__legal { flex-direction: column; align-items: flex-start; height: auto; gap: 12px; margin-top: 32px; letter-spacing: 0.02em; }
+  .ft__legal nav a { font-weight: 500; }
+}

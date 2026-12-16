@@ -1,0 +1,77 @@
+/* Section 6 — application process. Figma 3878:11148 (desktop), 3894:19955 (mobile).
+   Same interaction as the Karma Sadhana build: desktop cards expand on hover/focus/click, mobile cards stack and expand on tap. */
+.proc { background: #fff; color: #000; overflow-x: clip; }
+.proc__inner { width: calc(1170 * var(--su)); max-width: 100%; margin: 0 auto; padding: calc(160 * var(--su)) 0; box-sizing: border-box; display: flex; flex-direction: column; gap: calc(50 * var(--su)); }
+.proc__title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--su)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; color: var(--c-black); }
+.proc__body { display: flex; flex-direction: column; gap: calc(20 * var(--su)); }
+
+.proc__row { list-style: none; margin: 0; padding: 0; display: flex; gap: calc(16 * var(--su)); height: calc(318 * var(--su)); }
+.proc__card {
+  position: relative; min-width: 0; overflow: hidden; border-radius: 8px;
+  background: linear-gradient(to bottom, #a6403321, #a6403300);
+  flex: 195 1 0; transition: flex-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.proc__card.is-on { flex-grow: 537; }
+
+.proc__btn {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%;
+  display: flex; flex-direction: column; gap: calc(80 * var(--su)); padding: calc(24 * var(--su));
+}
+.proc__btn:focus-visible { outline: 2px solid var(--c-maroon); outline-offset: -4px; border-radius: 8px; }
+.proc__n { flex: none; font-size: calc(28 * var(--su)); line-height: 1.4; letter-spacing: 0.02em; font-feature-settings: 'case' 1; opacity: 0.8; transition: opacity 400ms ease; }
+.proc__content { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(16 * var(--su)); line-height: 1.4; opacity: 0.8; transition: opacity 400ms ease; }
+.proc__h { font-weight: 500; font-size: calc(20 * var(--su)); letter-spacing: 0.02em; text-transform: capitalize; white-space: nowrap; transition: font-size 400ms ease; }
+.proc__p { font-size: calc(16 * var(--su)); letter-spacing: 0.02em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; text-overflow: ellipsis; }
+.proc__m { display: none; }
+.proc__card.is-on .proc__n, .proc__card.is-on .proc__content { opacity: 1; }
+.proc__card.is-on .proc__h { font-size: calc(24 * var(--su)); height: calc(28 * var(--su)); }
+.proc__card.is-on .proc__p { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+
+.proc__ico { position: absolute; right: calc(-9.6 * var(--su)); top: calc(var(--top, 10) * var(--su)); opacity: 0; transform: translateY(10px); transition: opacity 500ms ease, transform 500ms ease; pointer-events: none; }
+.proc__ico img { display: block; width: calc(159.6 * var(--su)); height: auto; }
+.proc__ico img.proc__ico--call { width: calc(122.7 * var(--su)); right: 0; }
+.proc__card:nth-child(3) .proc__ico { right: calc(24 * var(--su)); }
+.proc__card:nth-child(4) .proc__ico { right: calc(32 * var(--su)); }
+.proc__card:nth-child(4) .proc__ico img { width: calc(108.3 * var(--su)); }
+.proc__card:nth-child(2) .proc__ico img { width: calc(159.2 * var(--su)); }
+.proc__card.is-on .proc__ico { opacity: 1; transform: none; transition-delay: 150ms; }
+
+.proc__note { margin: 0; font-size: calc(14 * var(--su)); line-height: 1.2; letter-spacing: 0.02em; opacity: 0.8; }
+.proc__note b { font-weight: 500; }
+.proc__note i { font-style: italic; font-weight: 400; }
+
+/* ---------- Mobile: stacked cards, one open at a time ---------- */
+@media (max-width: 899px) {
+  .proc__inner { width: 100%; padding: 48px 16px; gap: 32px; }
+  .proc__title { font-size: 56px; letter-spacing: -0.02em; }
+  .proc__body { gap: 16px; }
+  .proc__row { flex-direction: column; gap: 0; height: auto; }
+  .proc__card {
+    flex: none; height: 76px; border-radius: 8px 8px 0 0; margin-bottom: -6px; overflow: hidden;
+    background: linear-gradient(to bottom, #a6403329, #a6403300);
+    box-shadow: 0 -4px 9px #0000001f;
+    transition: height 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .proc__card:first-child { box-shadow: none; }
+  .proc__card:last-child { margin-bottom: 0; }
+  .proc__card.is-on { height: 240px; }
+  .proc__btn { flex-direction: row; align-items: flex-start; gap: 16px; padding: 20px 24px 56px; }
+  .proc__card.is-on .proc__btn { flex-direction: column; align-items: stretch; gap: 16px; }
+  .proc__n { font-size: 24px; letter-spacing: 0; opacity: 1; width: 30px; }
+  .proc__card.is-on .proc__n { width: auto; }
+  .proc__content { flex: 1; gap: 16px; opacity: 1; justify-content: center; }
+  .proc__h { font-weight: 400; font-size: 16px; letter-spacing: 0; text-transform: none; color: rgba(0, 0, 0, 0.8); line-height: 1.4; }
+  .proc__card:not(.is-on) .proc__content { height: 36px; justify-content: center; }
+  .proc__card:not(.is-on) .proc__p { display: none; }
+  .proc__card.is-on .proc__content { flex: none; width: 208px; justify-content: flex-start; }
+  .proc__card.is-on .proc__h { font-weight: 500; font-size: 28px; line-height: 1.2; height: auto; color: #000; text-transform: capitalize; }
+  .proc__p { font-size: 16px; letter-spacing: 0; }
+  .proc__d { display: none; }
+  .proc__m { display: inline; }
+  .proc__ico, .proc__card:nth-child(n) .proc__ico { right: auto; left: 228px; top: 4px; }
+  .proc__ico img, .proc__card:nth-child(n) .proc__ico img { width: 104px; }
+  .proc__note { font-size: 14px; letter-spacing: 0; opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proc__card, .proc__ico { transition-duration: 1ms; }
+}

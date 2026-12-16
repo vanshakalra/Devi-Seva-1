@@ -1,0 +1,28 @@
+/* Shared CTA button. Figma "Button / CTA": 54 tall, padding 18/32, radius 4, gap 8, Medium 16, letter-spacing 16%,
+   small caps, 18px arrow. Every CTA on the page uses this one class so size, padding and corners stay identical. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: calc(8 * var(--su));
+  height: calc(54 * var(--su)); padding: 0 calc(32 * var(--su)); box-sizing: border-box;
+  border: 0; border-radius: 4px; cursor: pointer; text-decoration: none; white-space: nowrap;
+  font-family: var(--f-sans); font-weight: 500; font-size: calc(16 * var(--su)); line-height: 1; letter-spacing: 0.16em;
+  font-variant-caps: all-small-caps; font-feature-settings: 'onum' 1, 'pnum' 1;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.btn svg, .btn img { width: calc(18 * var(--su)); height: calc(18 * var(--su)); flex: none; transition: transform 300ms var(--ease-out); }
+.btn:hover svg, .btn:hover img { transform: translateX(4px); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.btn--red { background: var(--c-red-cta); color: #fff; }
+.btn--red:hover { background: var(--c-red-cta-hover); }
+.btn--white { background: #fff; color: var(--c-charcoal); }
+.btn--white:hover { background: var(--c-cream); }
+
+@media (max-width: 899px) {
+  .btn { gap: 8px; height: 54px; padding: 0 32px; font-size: 16px; }
+  .btn svg, .btn img { width: 18px; height: 18px; }
+  /* Figma "Button / Sheet CTA": full-width bar, no radius */
+  .btn--bar { width: 100%; border-radius: 0; }
+}
+
+/* "explore ALL sevas" (Figma Primary-Button): same 54px bar and corners, 18px label */
+.btn--lg { font-size: calc(18 * var(--su)); }
+@media (max-width: 899px) { .btn--lg { font-size: 18px; } }

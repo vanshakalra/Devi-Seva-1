@@ -1,0 +1,72 @@
+/* Desktop values are Figma px at 1920 wide, scaled with --u. Mobile values are Figma px at 360 wide. */
+.exp { position: relative; height: calc(1080 * var(--u)); min-height: 560px; overflow: hidden; background: #000; color: var(--c-white); outline: none; }
+.exp__slides { position: absolute; inset: 0; }
+.exp__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 900ms ease, visibility 0s linear 900ms; }
+.exp__slide.is-active { opacity: 1; visibility: visible; transition: opacity 900ms ease, visibility 0s; }
+.exp__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pd, 50% 50%); transform: scale(1.07); transition: transform 7000ms var(--ease-out); }
+.exp__slide.is-active .exp__img { transform: scale(1); }
+.exp__shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, #000 83.148%); }
+.exp__slide--intro .exp__shade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 51.676%, #000 95.538%); }
+
+.exp__copy { position: absolute; left: 0; right: 0; top: calc(828 * var(--u)); padding: 0 calc(375 * var(--u)); display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.exp__copy--intro { top: calc(822 * var(--u)); gap: calc(4 * var(--u)); width: calc(388 * var(--u) + 375 * var(--u)); padding-right: 0; box-sizing: content-box; }
+.exp__eyebrow { font-weight: 400; font-size: calc(32 * var(--u)); line-height: 1; letter-spacing: 0.16em; font-variant-caps: all-small-caps; }
+.exp__heading { font-family: var(--f-serif); font-weight: 400; font-size: calc(72 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; }
+.exp__title { font-weight: 500; font-size: calc(32 * var(--u)); line-height: 1.2; letter-spacing: 0.16em; font-variant-caps: all-small-caps; font-feature-settings: 'lnum' 1, 'pnum' 1; }
+.exp__body { font-weight: 500; font-size: calc(24 * var(--u)); line-height: 1.46; letter-spacing: 0; color: rgba(255, 255, 255, 0.8); }
+.exp__title-m, .exp__body-m { display: none; }
+
+/* Content motion on slide change */
+.exp__copy > * { opacity: 0; transform: translateY(20px); transition: opacity 700ms ease, transform 800ms var(--ease-out); }
+.exp__slide.is-active .exp__copy > * { opacity: 1; transform: none; }
+.exp__slide.is-active .exp__copy > *:nth-child(1) { transition-delay: 350ms; }
+.exp__slide.is-active .exp__copy > *:nth-child(2) { transition-delay: 500ms; }
+
+/* Arrows: visible on hover of the section */
+.exp__arrow {
+  position: absolute; top: 50%; width: calc(140 * var(--u)); height: calc(140 * var(--u)); transform: translateY(-50%);
+  border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.4); display: grid; place-items: center; padding: 0; cursor: pointer; z-index: 3;
+  opacity: 0; transition: opacity 300ms ease, background-color 250ms ease, transform 350ms var(--ease-out);
+}
+.exp__arrow img { width: calc(62 * var(--u)); height: calc(62 * var(--u)); }
+.exp__arrow--next { right: calc(40 * var(--u)); }
+.exp__arrow--prev { left: calc(40 * var(--u)); }
+.exp__arrow--prev img { transform: rotate(180deg); }
+.exp:hover .exp__arrow, .exp:focus-within .exp__arrow { opacity: 1; }
+.exp__arrow:hover { background: rgba(0, 0, 0, 0.65); transform: translateY(-50%) scale(1.06); }
+.exp__arrow:focus-visible { outline: 2px solid var(--c-white); outline-offset: 3px; }
+
+/* Progress bar */
+.exp__nav { position: absolute; z-index: 3; left: calc(375 * var(--u)); right: calc(375 * var(--u)); bottom: calc(56 * var(--u) - 14px); display: flex; gap: calc(24 * var(--u)); align-items: center; }
+.exp__seg { flex: 1 1 0; min-width: 0; padding: 12px 0; background: none; border: 0; cursor: pointer; }
+.exp__bar { display: block; position: relative; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+.exp__seg.is-done .exp__bar { background: var(--c-white); }
+.exp__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--c-white); border-radius: 2px; animation: exp-fill linear forwards; }
+@keyframes exp-fill { from { width: 0; } to { width: 100%; } }
+.exp__seg:hover .exp__bar { background-color: rgba(255, 255, 255, 0.45); }
+.exp__seg.is-done:hover .exp__bar { background-color: var(--c-white); }
+.exp__seg:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
+
+@media (max-width: 899px) {
+  .exp { height: 740px; min-height: 0; }
+  .exp__img { object-position: var(--pm, 50% 50%); }
+  .exp__shade, .exp__slide--intro .exp__shade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, #000 82%); }
+  .exp__copy { top: auto; bottom: 48px; padding: 0 20px; gap: 12px; }
+  .exp__copy--intro { bottom: 48px; padding: 0 16px; gap: 8px; width: 100%; box-sizing: border-box; }
+  .exp__eyebrow { font-size: 20px; line-height: 1.2; letter-spacing: 0.16em; }
+  .exp__heading { font-size: 56px; }
+  .exp__title-d, .exp__body-d { display: none; }
+  .exp__title-m, .exp__body-m { display: block; }
+  .exp__title-m span, .exp__body-m span { display: block; }
+  .exp__title { font-size: 24px; letter-spacing: 0.16em; }
+  .exp__body { font-size: 18px; line-height: 1.32; letter-spacing: -0.02em; }
+  .exp__arrow { display: none; }
+  .exp__nav { left: 16px; right: 16px; bottom: 2px; gap: 6px; }
+  .exp__seg { padding: 14px 0; }
+  .exp__bar { height: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp__slide, .exp__slide.is-active { transition: none; }
+  .exp__img { transform: none; transition: none; }
+  .exp__copy > * { transition: none; opacity: 1; transform: none; }
+}

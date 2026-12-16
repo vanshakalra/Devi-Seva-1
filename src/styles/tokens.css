@@ -1,0 +1,25 @@
+:root {
+  /* Colors, taken from the Figma file */
+  --c-cream: #fbf1e4;
+  --c-charcoal: #1d1a16;
+  --c-black: #0d0d0d;
+  --c-white: #ffffff;
+  --c-maroon: #65000f;
+  --c-red-cta: #bc4034;
+  --c-red-cta-hover: #a5342a;
+  --c-red-card: #b12525;
+  --c-glass: rgba(255, 255, 255, 0.12);
+
+  /* Fonts */
+  --f-serif: 'Fedra Serif Display', 'Times New Roman', serif;
+  --f-sans: 'Fedra Sans Std', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Desktop design unit: 1px in the 1920px Figma frame. Caps at 1920 wide. */
+  --u: calc(min(100vw, 1920px) / 1920);
+}
+
+/* Design unit with a floor so buttons and small text stay readable on small laptops/tablets. */
+:root { --su: max(var(--u), 0.6px); }

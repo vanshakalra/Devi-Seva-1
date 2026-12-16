@@ -1,0 +1,19 @@
+/** Placeholder data from the Figma frames. Real batches come from the registration system. */
+export const locations = [
+  'Isha Yoga Centre Coimbatore',
+  'Salem',
+  'Gobichettipalayam',
+  'Delhi',
+  'Sadhguru Sannidhi Bengaluru',
+] as const;
+
+export const genders = ['Women', 'Men'] as const;
+
+export type Batch = { dates: string; tag?: 'fast' | 'full' };
+export const batches: Batch[] = [
+  { dates: 'Jul 30 - Aug 12, 2026' },
+  { dates: 'Aug 23 - Sep 10, 2026', tag: 'fast' },
+  { dates: 'Oct 21 - Nov 09, 2026' },
+  { dates: 'Dec 19, 2026 - Jan 07, 2027' },
+  { dates: 'Jan 16 - Feb 07, 2027', tag: 'full' },
+];
