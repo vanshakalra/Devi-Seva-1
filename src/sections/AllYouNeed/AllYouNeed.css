@@ -170,8 +170,7 @@
   .aynm__text h3 { margin: 0; height: 24px; font-weight: 500; font-size: 18px; line-height: 1.4; letter-spacing: 0; }
   .aynm__text p { margin: 0; font-weight: 400; font-size: 16px; line-height: 1.4; letter-spacing: 0.02em; }
   /* Figma fixes the description box at 44px (two lines); the Women's card is the only one that grows to three */
-  .aynm__text p { height: 44px; }
-  .aynm__item:nth-child(3) .aynm__text p { height: auto; }
+  .aynm__text p { min-height: 44px; }
   .aynm__text--wide p { width: 265px; flex: none; }
   .aynm__icon {
     flex: none;

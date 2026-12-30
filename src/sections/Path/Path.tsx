@@ -70,14 +70,14 @@ export default function Path() {
   return (
     <section ref={ref} className={'path' + (seen ? ' is-in' : '')} aria-label="Other ways towards Karma Sadhana">
       <header className="path__head">
-        <p className="path__eyebrow">other ways towards</p>
+        <p className="path__eyebrow">more opportunities for</p>
         <h2 className="path__title">karma sadhana</h2>
       </header>
       <div className="path__scroller" ref={sc} onScroll={measure}>
         <div className="path__row">{programs.map((p, i) => <Card key={i} p={p} />)}</div>
       </div>
       <CarouselNav className="path__nav" tone="dark" {...nav} onPrev={() => step(-1)} onNext={() => step(1)} />
-      <button type="button" className="btn btn--red btn--lg path__all">explore ALL sevas</button>
+      <button type="button" className="btn btn--red btn--lg path__all">Explore Now</button>
     </section>
   );
 }

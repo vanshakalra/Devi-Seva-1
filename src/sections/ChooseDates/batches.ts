@@ -1,28 +1,31 @@
-/** Placeholder data from the Figma frames. Real batches come from the registration system. */
+/** Content from the "Devi Seva" sheet (Epub draft). Real batches come from the registration system. */
 export const locations = [
-  'Isha Yoga Centre Coimbatore',
+  'Isha Yoga Center Coimbatore',
   'Salem',
   'Gobichettipalayam',
   'Delhi',
   'Sadhguru Sannidhi Bengaluru',
 ] as const;
 
-/** "My selections" shows the location the way Figma writes it (centre name in caps, place in normal case). */
-export const locationsDisplay = [
-  'ISHA YOGA CENTRE Coimbatore',
+/** Labels on the selector pills (the centre pill omits the city, as in the sheet). */
+export const locationPills = [
+  'Isha Yoga Center',
   'Salem',
   'Gobichettipalayam',
   'Delhi',
-  'SADHGURU SANNIDHI Bengaluru',
+  'Sadhguru Sannidhi Bengaluru',
 ] as const;
 
-export const genders = ['Women', 'Men'] as const;
+/** Same as `locations`; "My selections" and the summary show the full name. */
+export const locationsDisplay = locations;
+
+export const genders = ['Woman', 'Man'] as const;
 
 export type Batch = { dates: string; tag?: 'fast' | 'full' };
 export const batches: Batch[] = [
-  { dates: 'Jul 30 - Aug 12, 2026' },
-  { dates: 'Aug 23 - Sep 10, 2026', tag: 'fast' },
-  { dates: 'Oct 21 - Nov 09, 2026' },
-  { dates: 'Dec 19, 2026 - Jan 07, 2027' },
-  { dates: 'Jan 16 - Feb 07, 2027', tag: 'full' },
+  { dates: '30 Jul 2026 - 12 Aug 2026' },
+  { dates: '23 Aug 2026 - 10 Sep 2026', tag: 'fast' },
+  { dates: '21 Oct 2026 - 9 Nov 2026' },
+  { dates: '26 Dec 2026 - 8 Jan 2027' },
+  { dates: '16 Jan 2027 - 7 Feb 2027', tag: 'full' },
 ];

@@ -2,6 +2,7 @@ import HeroBackground from './HeroBackground';
 import { heroSlides } from './heroSlides';
 import giftIcon from '../../assets/icons/gift.svg';
 import calendarIcon from '../../assets/icons/calendar-clock.svg';
+import homeIcon from '../../assets/icons/home.svg';
 import arrowIcon from '../../assets/icons/arrow-right.svg';
 import { useSheet } from '../ChooseDates/sheetContext';
 import './Hero.css';
@@ -17,7 +18,7 @@ export default function Hero() {
         <div className="hero__text">
           <h1 className="hero__title reveal" style={{ ['--d' as string]: '400ms' }}>Devi Seva</h1>
           <p className="hero__desc reveal" style={{ ['--d' as string]: '700ms' }}>
-            Volunteer at the abode of Linga Bhairavi and experience her unbounded grace.
+            Karma Sadhana at the Linga Bhairavi’s abode to experience her unbounded grace.
           </p>
         </div>
 
@@ -26,22 +27,28 @@ export default function Hero() {
             <div className="hero__info-item">
               <img className="hero__icon" src={giftIcon} alt="" />
               <p>
-                Pre-Requisite -<br />
-                Inner Engineering Completion
+                Completion of Inner<br className="hero__br" /> Engineering required
               </p>
             </div>
             <span className="hero__divider" aria-hidden="true" />
             <div className="hero__info-item">
               <img className="hero__icon" src={calendarIcon} alt="" />
               <p>
-                Fixed Duration -{' '}<br />
-                18 Days
+                Fixed duration<br />
+                18 days
+              </p>
+            </div>
+            <span className="hero__divider" aria-hidden="true" />
+            <div className="hero__info-item">
+              <img className="hero__icon" src={homeIcon} alt="" />
+              <p>
+                Includes food &amp;<br className="hero__br" /> accommodation
               </p>
             </div>
           </div>
 
           <button className="btn btn--red hero__cta reveal" style={{ ['--d' as string]: '1250ms' }} onClick={openSheet}>
-            <span>register now</span>
+            <span>Register Now</span>
             <img src={arrowIcon} alt="" />
           </button>
         </div>

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import formIcon from '../../assets/process/form.svg';
 import formIconM from '../../assets/process/form-m.svg';
-import callIcon from '../../assets/process/call.svg';
 import profileIcon from '../../assets/process/profile.svg';
 import confirmIcon from '../../assets/process/confirm.svg';
 import './AppProcess.css';
@@ -10,15 +9,14 @@ type Step = { n: string; title: string; text: string; textM?: string; icon?: str
 
 // Copy from the Figma frames. Icons 1 and 3 are from Figma; 2 and 4 reuse the matching Karma Sadhana illustrations, recoloured.
 const steps: Step[] = [
-  { n: '01', title: 'Interest Form', text: 'Express your interest here.', textM: 'Fill a short form to express your interest here.', icon: formIcon, iconM: formIconM, iconTop: 10 },
-  { n: '02', title: 'Profile Form', text: 'Tell us more about yourself.', icon: profileIcon, iconTop: 10 },
-  { n: '03', title: 'Video Call', text: 'Get in touch with a volunteer (applicable when stay duration is more than 14 days)', icon: callIcon, iconTop: 25 },
-  { n: '04', title: 'Confirmation', text: 'Receive a confirmation email.', icon: confirmIcon, iconTop: 10 },
+  { n: '01', title: 'Submit Interest Form', text: 'Fill up the Karma Sadhana Interest Form', textM: 'Fill up the Karma Sadhana Interest Form', icon: formIcon, iconM: formIconM, iconTop: 10 },
+  { n: '02', title: 'Application Review', text: 'Receive a call within 3 days of application', icon: profileIcon, iconTop: 10 },
+  { n: '03', title: 'Confirmation', text: 'Receive a final response within 7 days', icon: confirmIcon, iconTop: 10 },
 ];
 
 // "here" in the interest-form copy is shown as a link (not wired up yet)
 const withLink = (t: string) => {
-  const m = t.match(/^(.*)\b(here)(\.?)$/);
+  const m = t.match(/^(.*?)(Karma Sadhana Interest Form|here)(\.?)$/);
   return m ? (
     <>
       {m[1]}

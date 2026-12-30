@@ -20,11 +20,11 @@ export default function ChooseDates() {
             <p className="dates__eyebrow">choose your</p>
             <h2 className="dates__title">seva dates</h2>
             <p className="dates__desc">
-              Lorem ipsum is the standard placeholder or dummy text used widely in graphic design, publishing, and web development. It serves as a visual filler to show how a layout, font, or typeface will look before the final content is ready.
+              Explore the upcoming dates and choose when you would like to do Devi Seva.
             </p>
           </div>
           <button className="btn btn--white" onClick={openSheet}>
-            <span>explore dates</span>
+            <span>Explore Dates</span>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M10.2188 3.75L15.4688 9L10.2188 14.25M2.53125 9H15" stroke="currentColor" strokeWidth="1.5" />
             </svg>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { batches, genders, locations, locationsDisplay } from './batches';
+import { batches, genders, locationPills, locations, locationsDisplay } from './batches';
 import './DatesSheet.css';
 
 const Arrow = () => (
@@ -139,7 +139,7 @@ export default function DatesSheet({ open, onClose }: { open: boolean; onClose: 
               <section className="sheet__card">
                 <h3 className="sheet__label">Select Location</h3>
                 <div className="sheet__pills">
-                  {locations.map((l, i) => (
+                  {locationPills.map((l, i) => (
                     <button key={l} className={'pill' + (loc === i ? ' is-on' : '')} aria-pressed={loc === i} onClick={() => setLoc(i)}>
                       {l}
                     </button>
@@ -148,7 +148,7 @@ export default function DatesSheet({ open, onClose }: { open: boolean; onClose: 
               </section>
 
               <section className="sheet__card">
-                <h3 className="sheet__label">Select your gender</h3>
+                <h3 className="sheet__label">Select Gender</h3>
                 <div className="sheet__pills">
                   {genders.map((g, i) => (
                     <button key={g} className={'pill pill--g' + (gender === i ? ' is-on' : '')} aria-pressed={gender === i} onClick={() => setGender(i)}>

@@ -24,9 +24,9 @@ export default function Offer() {
         <div className="offer__in">
           <h2 className="offer__title">ready to<br />offer yourself?</h2>
           <div className="offer__side">
-            <p className="offer__p">Lorem ipsum is a dummy text. Lorem ipsum is a dummy text. Lorem ipsum is a dummy text.</p>
+            <p className="offer__p">Take the first step by filling out the interest form.</p>
             {/* static for now: not linked anywhere */}
-            <button type="button" className="btn btn--white">I am interested</button>
+            <button type="button" className="btn btn--white">Express Interest</button>
           </div>
         </div>
       </div>

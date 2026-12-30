@@ -24,18 +24,10 @@ function MobileIcon({ i }: { i: number }) {
 
 /** Mobile copy keeps Figma's own line breaks. */
 const mobileText = [
-  <>Complete Inner Engineering with Shambhavi Mahamudra Kriya.</>,
-  <>3 days of silent sadhana and 15 days of seva.</>,
-  <>
-    Monthly, from Purnima (Full Moon) to Amavasya
-    <br />
-    (New Moon).
-  </>,
-  <>
-    For men, Devi Seva runs monthly from New Moon to
-    <br />
-    Full Moon.
-  </>,
+  <>Completion of Inner Engineering, including Shambhavi Mahamudra&nbsp;Kriya</>,
+  <>3 days of silence followed by 15&nbsp;days&nbsp;of&nbsp;Karma&nbsp;Sadhana</>,
+  <>Runs monthly from Purnima (Full&nbsp;Moon) to Amavasya (New&nbsp;Moon)</>,
+  <>Runs monthly from Amavasya (New&nbsp;Moon) to Purnima (Full&nbsp;Moon)</>,
 ];
 
 /** Desktop: overlapping cards, hovered card comes to the front. */

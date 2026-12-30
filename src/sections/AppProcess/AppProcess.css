@@ -20,7 +20,7 @@
 .proc__btn:focus-visible { outline: 2px solid var(--c-maroon); outline-offset: -4px; border-radius: 8px; }
 .proc__n { flex: none; font-size: calc(28 * var(--su)); line-height: 1.4; letter-spacing: 0.02em; font-feature-settings: 'case' 1; opacity: 0.8; transition: opacity 400ms ease; }
 .proc__content { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(16 * var(--su)); line-height: 1.4; opacity: 0.8; transition: opacity 400ms ease; }
-.proc__h { font-weight: 500; font-size: calc(20 * var(--su)); letter-spacing: 0.02em; text-transform: capitalize; white-space: nowrap; transition: font-size 400ms ease; }
+.proc__h { font-weight: 500; font-size: calc(20 * var(--su)); letter-spacing: 0.02em; text-transform: capitalize; white-space: normal; line-height: 1.2; transition: font-size 400ms ease; }
 .proc__p { font-size: calc(16 * var(--su)); letter-spacing: 0.02em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; text-overflow: ellipsis; }
 .proc__m { display: none; }
 .proc__card.is-on .proc__n, .proc__card.is-on .proc__content { opacity: 1; }
@@ -30,9 +30,8 @@
 .proc__ico { position: absolute; right: calc(-9.6 * var(--su)); top: calc(var(--top, 10) * var(--su)); opacity: 0; transform: translateY(10px); transition: opacity 500ms ease, transform 500ms ease; pointer-events: none; }
 .proc__ico img { display: block; width: calc(159.6 * var(--su)); height: auto; }
 .proc__ico img.proc__ico--call { width: calc(122.7 * var(--su)); right: 0; }
-.proc__card:nth-child(3) .proc__ico { right: calc(24 * var(--su)); }
-.proc__card:nth-child(4) .proc__ico { right: calc(32 * var(--su)); }
-.proc__card:nth-child(4) .proc__ico img { width: calc(108.3 * var(--su)); }
+.proc__card:nth-child(3) .proc__ico { right: calc(32 * var(--su)); }
+.proc__card:nth-child(3) .proc__ico img { width: calc(108.3 * var(--su)); }
 .proc__card:nth-child(2) .proc__ico img { width: calc(159.2 * var(--su)); }
 .proc__card.is-on .proc__ico { opacity: 1; transform: none; transition-delay: 150ms; }
 
